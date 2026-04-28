@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Forki — Your pet, your progress.</title>
+  <meta name="description" content="A nutrition tracker that grows with you. Log meals, watch Forki thrive." />
+  <meta property="og:title" content="Forki — Your pet, your progress." />
+  <meta property="og:description" content="A nutrition tracker that grows with you. Log meals, watch Forki thrive." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a1128" />
+  <link rel="icon" type="image/png" href="assets/forki_heart1.png" />
+  <link rel="apple-touch-icon" href="assets/forki_heart1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /*  ──────────────────────────────────────────────────────────────
+        Forki landing — minimalist, dark hero, light body
+        Inspired by v0-marklanding & v0-shoppr-six
+        ─────────────────────────────────────────────────────────── */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-feature-settings: "ss01", "cv11";
+      color: #0a0a0a;
+      background: #fafaf7;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Brand tokens */
+    :root {
+      --bg-cream: #fafaf7;
+      --bg-dark:  #0a1128;
+      --ink:      #0a0a0a;
+      --ink-muted: #6b6b6b;
+      --accent:   #6dbc8c;          /* sage green — pulled from mascot body */
+      --accent-soft: #b9dec4;
+      --line:     rgba(10, 10, 10, 0.08);
+      --line-on-dark: rgba(255, 255, 255, 0.10);
+      --max-w: 1100px;
+    }
+
+    a { color: inherit; }
+
+    /* ── Layout helpers ── */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Section labels (uppercase tracking-widest) ── */
+    .eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 20px 0;
+    }
+    .eyebrow.on-dark { color: rgba(255, 255, 255, 0.70); }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--bg-dark);
+      color: #ffffff;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      /* subtle radial accent — barely perceptible */
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(ellipse at center, rgba(109, 188, 140, 0.10) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 48px 0;
+    }
+    @media (min-width: 768px) {
+      .hero-inner {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 80px;
+      }
+    }
+
+    .hero-mark {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0 0 32px 0;
+    }
+    .hero-mark::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px 0;
+      color: #ffffff;
+    }
+    .hero p.lead {
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0 0 36px 0;
+      max-width: 28rem;
+    }
+
+    /* ── Mascot ── */
+    .hero-mascot {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-width: 420px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 40%, #e3f2e8 0%, #cce8d3 60%, #a9d9b6 100%);
+      border-radius: 50%;
+      box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    .hero-mascot-img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+    }
+
+    /* ── App Store button ── */
+    .appstore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 24px;
+      background: #ffffff;
+      color: #0a1128;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.30);
+    }
+    .appstore-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.40);
+    }
+    .appstore-btn .apple-icon {
+      width: 28px;
+      height: 28px;
+    }
+    .appstore-btn .small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      display: block;
+      margin-bottom: 1px;
+    }
+    .appstore-btn .big {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── How it works ── */
+    .how {
+      padding: 120px 0;
+      background: var(--bg-cream);
+    }
+    .how-head {
+      max-width: 36rem;
+      margin: 0 auto 80px;
+      text-align: center;
+    }
+    .how-head h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 64px;
+      justify-items: center;
+    }
+    @media (min-width: 768px) {
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 48px; }
+    }
+    .step {
+      max-width: 22rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .step-img {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      margin: 0 0 24px 0;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.08));
+    }
+    .step-num {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      color: var(--accent);
+      margin: 0 0 12px 0;
+    }
+    .step h3 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 10px 0;
+      color: var(--ink);
+    }
+    .step p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* ── Final CTA ── */
+    .final {
+      background: var(--bg-dark);
+      color: #ffffff;
+      padding: 120px 0;
+      text-align: center;
+    }
+    .final-mascot {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      margin: 0 auto 28px;
+      display: block;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.40));
+    }
+    .final h2 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px 0;
+    }
+    .final p {
+      color: rgba(255, 255, 255, 0.72);
+      margin: 0 0 36px 0;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: var(--bg-cream);
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .footer-inner { flex-direction: row; text-align: left; }
+    }
+    .footer-mark {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-links a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ──────── HERO ──────── -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="hero-mark">Forki</p>
+        <h1>Your pet, your&nbsp;progress.</h1>
+        <p class="lead">Nutrition tracker that grows with you. Log meals with One Click and watch Forki thrive. Improve your diet, one bite at a time.</p>
+
+        <a class="appstore-btn" href="https://apps.apple.com/us/app/forki-nutrition-pet/id6755553079">
+          <svg class="apple-icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+            <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+          </svg>
+          <div>
+            <span class="small">Download on the</span>
+            <span class="big">App Store</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Mascot — real Forki character -->
+      <div class="hero-mascot" aria-hidden="true">
+        <img class="hero-mascot-img" src="assets/forki_heart1.png" alt="Forki, your nutrition pet companion" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ──────── HOW IT WORKS ──────── -->
+  <section class="how">
+    <div class="container">
+      <div class="how-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Forki will keep you honest.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <img class="step-img" src="assets/forki_eat.png" alt="Forki eating a burger" />
+          <p class="step-num">01</p>
+          <h3>Log your meals with One Click.</h3>
+          <p>Snap a picture of your meal, or pick from our library. Forki understands what's on your plate — calories and macros — so you don't have to count anything.</p>
+        </div>
+        <div class="step">
+          <img class="step-img" src="assets/forki_celebrate.png" alt="Forki celebrating with ice cream" />
+          <p class="step-num">02</p>
+          <h3>Watch Forki grow.</h3>
+          <p>Your pet's mood, shape and energy reflect what you eat. Build streaks and your companion thrives alongside you.</p>
+        </div>
+        <div class="step">
+          <img class="step-img" src="assets/forki_magic.png" alt="Forki dressed as a wizard reading a spellbook" />
+          <p class="step-num">03</p>
+          <h3>Build the habit.</h3>
+          <p>Gentle nudges, weekly progress, and goals you actually hit. No shame, no calorie counting — just steady wins.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ──────── FINAL CTA ──────── -->
+  <section class="final">
+    <div class="container">
+      <img class="final-mascot" src="assets/forki_present.png" alt="Forki popping out of a gift box" />
+      <p class="eyebrow on-dark">Get the app</p>
+      <h2>Meet Forki on iPhone.</h2>
+      <p>Free to download. iOS 18 and later.</p>
+      <a class="appstore-btn" href="https://apps.apple.com/us/app/forki-nutrition-pet/id6755553079">
+        <svg class="apple-icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+          <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+        </svg>
+        <div>
+          <span class="small">Download on the</span>
+          <span class="big">App Store</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ──────── FOOTER ──────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-mark">© 2026 Forki</div>
+      <nav class="footer-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="mailto:hello@forki.app">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

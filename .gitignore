@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Editor / OS scratch
+.vscode/
+.idea/
+*.swp
+
+# Backup of original Forki PNGs (kept locally only)
+assets_originals_backup/
+
+# Vercel local link
+.vercel/
+
+# Claude Code local dev config (per-developer, not part of the deployed site)
+.claude/
